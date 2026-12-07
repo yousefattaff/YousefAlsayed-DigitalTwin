@@ -1,0 +1,30 @@
+{
+  "navigation": [
+    { "message": "projects as well", "facts": ["R2-Waiter", "Advanced Engineering Team"] },
+    { "message": "and your projects?", "facts": ["R2-Waiter"] },
+    { "message": "projects too please", "facts": ["R2-Waiter"] },
+    { "message": "also projects", "facts": ["R2-Waiter"] },
+    { "message": "What about your projects?", "facts": ["R2-Waiter"] },
+    { "message": "Could you share some of your projects as well?", "facts": ["R2-Waiter"] },
+    { "message": "Tell me more about your projects", "facts": ["R2-Waiter"] },
+    { "message": "مشاريعك كمان", "facts": ["R2-Waiter"] },
+    { "message": "طيب وريني مشاريعك", "facts": ["R2-Waiter"] },
+    { "message": "ممكن اعرف عن مشاريعك برضه", "facts": ["R2-Waiter"] },
+    { "message": "skills as well", "facts": ["Python"] },
+    { "message": "and your education?", "facts": ["June 2024"] },
+    { "message": "certifications too", "facts": ["Machine Learning"] },
+    { "message": "work and projects as well", "facts": ["Arche Robotics", "R2-Waiter"] },
+    { "message": "your projects and skills please", "facts": ["R2-Waiter", "PyTorch"] }
+  ],
+  "paths": ["\"D:\\Dev\\Arche\"", "D:\\Dev\\Arche", "C:\\Users\\someone\\resume.pdf", "/home/someone/project", "./project", "~/documents", "file:///D:/Dev/Arche", "\\\\server\\share\\project"],
+  "other": [
+    "Arche Robotics",
+    "Tell me about Kubernetes certification",
+    "When did you graduate from Harvard?",
+    "What do you think about pizza?",
+    "what is that commmooon",
+    "How do you approach a difficult debugging problem?",
+    "Tell me about your favorite undocumented company",
+    "ممكن تحكيلي عن حاجة مش موجودة في ملفك؟"
+  ]
+}

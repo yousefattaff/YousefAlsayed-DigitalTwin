@@ -100,9 +100,13 @@ export default function Projects({ projects: projectList }: { projects: ProjectS
     badgeCode: `#${String(index + 1).padStart(2, '0')}`,
     gradeLabel: project.video ? 'LIVE DEMO' : 'FEATURED',
     chips: project.technologies ?? [],
-    highlight: project.highlight,
+    whatItIs: project.whatItDoes || project.description,
+    whatItIsLabel: 'What it does',
     steps: project.architecture,
     stackLabel: 'Stack',
+    highlights: [project.highlight, ...(project.keyFeatures ?? [])].filter(
+      (value): value is string => Boolean(value)
+    ),
     renderMedia: (isActive) => (
       <ProjectThumbnail project={project} autoPlay={isActive} />
     ),
@@ -217,7 +221,7 @@ export default function Projects({ projects: projectList }: { projects: ProjectS
                 <div className="project-dialog-section">
                   <h3 className="project-dialog-section-title">
                     <span className="project-dialog-section-num">03</span>
-                    <span>Notes</span>
+                    <span>Verified Engineering Highlights</span>
                   </h3>
                   <ul className="project-dialog-highlights">
                     {selectedProject.keyFeatures.map((feat, idx) => (

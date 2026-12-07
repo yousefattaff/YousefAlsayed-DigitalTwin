@@ -13,6 +13,7 @@ interface Message {
   role: 'user' | 'assistant';
   content: string;
   timestamp: Date;
+  excludeFromHistory?: boolean;
 }
 
 type ConnectionState = 'checking' | 'connected' | 'unavailable' | 'unconfigured';
@@ -31,8 +32,9 @@ function createMessage(role: Message['role'], content: string): Message {
 function conversationContext(messages: Message[], topic?: string): ChatContext {
   const history: ChatContext['history'] = [];
   let remaining = 3000;
-  for (const message of messages.slice(-6).reverse()) {
-    if (message.role === 'assistant' && message.content.startsWith('Connection error:')) continue;
+  const eligible = messages.filter((message) => !message.excludeFromHistory
+    && !(message.role === 'assistant' && message.content.startsWith('Connection error:')));
+  for (const message of eligible.slice(-6).reverse()) {
     const content = message.content.slice(0, Math.min(2000, remaining));
     if (!content) continue;
     history.unshift({ role: message.role, content });
@@ -116,17 +118,31 @@ export default function ChatWidget() {
       );
       if (request.signal.aborted || requestRef.current !== request) return;
       sessionIdRef.current = data.session_id ?? sessionIdRef.current;
-      topicRef.current = data.topic ?? topicRef.current;
+      if (data.reply_kind === 'answer' || !data.reply_kind) topicRef.current = data.topic ?? topicRef.current;
       setConnection('connected');
       const assistantMessage = createMessage('assistant', data.response);
-      setMessages((prev) => [...prev, assistantMessage]);
+      if (data.reply_kind && data.reply_kind !== 'answer') {
+        // Keep social turns and fallbacks from replacing the active portfolio subject.
+        assistantMessage.excludeFromHistory = true;
+        setMessages((prev) => [...prev.map((message) => message.id === userMessage.id
+          ? { ...message, excludeFromHistory: true } : message), assistantMessage]);
+      } else {
+        setMessages((prev) => [...prev, assistantMessage]);
+      }
     } catch (error) {
       if (request.signal.aborted || requestRef.current !== request) return;
+      if (error instanceof ChatRequestError && ['guardrail', 'rate_limit'].includes(error.code)) {
+        setConnection('connected');
+        const refusal = { ...createMessage('assistant', getChatErrorMessage(error, query)), excludeFromHistory: true };
+        setMessages((prev) => [...prev.map((message) => message.id === userMessage.id
+          ? { ...message, excludeFromHistory: true } : message), refusal]);
+        return;
+      }
       setConnection(error instanceof ChatRequestError && error.code === 'configuration'
         ? 'unconfigured' : 'unavailable');
-      const errorMessage = createMessage('assistant',
-        `Connection error: ${getChatErrorMessage(error)}`);
-      setMessages((prev) => [...prev, errorMessage]);
+      const errorMessage = { ...createMessage('assistant', getChatErrorMessage(error, query)), excludeFromHistory: true };
+      setMessages((prev) => [...prev.map((message) => message.id === userMessage.id
+        ? { ...message, excludeFromHistory: true } : message), errorMessage]);
     } finally {
       if (requestRef.current === request) {
         requestRef.current = null;
@@ -155,7 +171,7 @@ export default function ChatWidget() {
     <div className="items-container" id="twin">
       <h1>AI Digital Twin</h1>
       <p className="twin-intro">
-        Ask my AI twin about my solutions, career, projects, and technical skills. Answers draw from my portfolio and LinkedIn profile.
+        Chat with my AI twin about robots, AI, code, and the projects I&apos;ve built. Career details come from my portfolio and LinkedIn profile.
       </p>
 
       <div className="twin-chat-box">
@@ -201,7 +217,7 @@ export default function ChatWidget() {
               key={msg.id}
               className={msg.role === 'user' ? 'twin-msg-user' : 'twin-msg-assistant'}
             >
-              <div className="twin-message-content">
+              <div className="twin-message-content" dir={/[\u0600-\u06FF]/.test(msg.content) ? 'rtl' : 'ltr'}>
                 {msg.role === 'assistant' ? (
                   <MarkdownMessage content={msg.content} />
                 ) : (
@@ -231,6 +247,7 @@ export default function ChatWidget() {
             id="twin-chat-input"
             aria-label="Message for Yousef's Digital Twin"
             type="text"
+            dir="auto"
             maxLength={2000}
             className="twin-chat-input"
             value={input}

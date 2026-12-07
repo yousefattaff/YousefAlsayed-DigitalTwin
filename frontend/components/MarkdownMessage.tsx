@@ -30,7 +30,7 @@ function parseInlineMarkdown(text: string): ReactNode[] {
     } else if (token.startsWith('*')) {
       parts.push(<em key={key}>{token.slice(1, -1)}</em>);
     } else if (token.startsWith('`')) {
-      parts.push(<code key={key}>{token.slice(1, -1)}</code>);
+      parts.push(<code key={key} dir="ltr">{token.slice(1, -1)}</code>);
     } else {
       const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(token);
       const href = link && safeLink(link[2]);
@@ -67,7 +67,7 @@ export const MarkdownMessage = memo(function MarkdownMessage({ content }: { cont
   };
   const flushCodeBlock = () => {
     elements.push(
-      <pre key={`code-${elements.length}`}>
+      <pre key={`code-${elements.length}`} dir="ltr">
         <code>{codeBlockLines.join('\n')}</code>
       </pre>
     );
@@ -116,5 +116,6 @@ export const MarkdownMessage = memo(function MarkdownMessage({ content }: { cont
 
   flushList();
   if (inCodeBlock && codeBlockLines.length > 0) flushCodeBlock();
-  return <div className="twin-markdown-body">{elements}</div>;
+  const isArabic = /[\u0600-\u06FF]/.test(content);
+  return <div className="twin-markdown-body" dir={isArabic ? 'rtl' : 'ltr'}>{elements}</div>;
 });

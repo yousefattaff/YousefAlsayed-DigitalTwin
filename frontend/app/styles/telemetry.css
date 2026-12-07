@@ -2,7 +2,7 @@
 .twin-chat-box {
   overflow: hidden;
   border: var(--border-brutal-width) solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   background: var(--bg-card) !important;
   box-shadow: var(--shadow-elevation);
 }
@@ -166,6 +166,7 @@
   max-width: 80%;
   padding: 12px 16px;
   border: 2.5px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
   box-shadow: 4px 4px 0px #141422;
   overflow-wrap: anywhere;
 }
@@ -182,7 +183,7 @@
 }
 
 .twin-msg-assistant {
-  border-color: #000000;
+  border-color: var(--ink-dark);
   background: #F4F5F8 !important;
   color: var(--text-primary) !important;
 }
@@ -250,7 +251,34 @@
 .twin-markdown-body ul,
 .twin-markdown-body ol {
   margin: 0.5rem 0;
-  padding-left: 1.35rem;
+  padding-inline-start: 1.35rem;
+}
+
+.twin-message-content[dir='rtl'],
+.twin-markdown-body[dir='rtl'] {
+  direction: rtl;
+  text-align: right;
+}
+
+.twin-markdown-body[dir='rtl'] p,
+.twin-markdown-body[dir='rtl'] li,
+.twin-markdown-body[dir='rtl'] h2,
+.twin-markdown-body[dir='rtl'] h3,
+.twin-markdown-body[dir='rtl'] h4 {
+  direction: rtl;
+  text-align: right;
+}
+
+.twin-markdown-body[dir='rtl'] code,
+.twin-markdown-body[dir='rtl'] a,
+.twin-markdown-body[dir='rtl'] strong,
+.twin-markdown-body[dir='rtl'] em {
+  unicode-bidi: isolate;
+}
+
+.twin-markdown-body[dir='rtl'] pre {
+  direction: ltr;
+  text-align: left;
 }
 
 .twin-markdown-body ul {
@@ -359,20 +387,23 @@
 .twin-chat-send {
   flex-shrink: 0;
   border: 2.5px solid var(--ink-dark);
-  border-radius: 10px;
-  background: #000000 !important;
+  border-radius: var(--radius-sm);
+  background: var(--ink-dark) !important;
   box-shadow: 4px 4px 0px var(--accent-emerald);
   color: #FFFFFF !important;
-  font-family: var(--font-display) !important;
-  font-size: 0.875rem;
-  font-weight: 800;
+  font-family: var(--font-code) !important;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   transition: box-shadow var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out);
+    transform var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
 }
 
 .twin-chat-send:not(:disabled):hover {
-  background: #18191F !important;
-  box-shadow: 6px 6px 0px var(--accent-emerald);
+  background: var(--accent-emerald) !important;
+  box-shadow: 6px 6px 0px var(--ink-dark);
   transform: translate(-1px, -1px);
 }
 

@@ -32,6 +32,23 @@ function inferCertificateMetadata(filename: string, index: number) {
   const clean = base.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
   const badgeCode = `#${String(index + 1).padStart(2, '0')}`;
 
+  if (/AWS_Certified_AI_Practitioner/i.test(base)) {
+    return {
+      title: 'AWS Certified AI Practitioner',
+      issuer: 'Amazon Web Services (AWS)',
+      category: 'AWS CLOUD & GENERATIVE AI',
+      badgeCode,
+      whatItIs:
+        'Official Amazon Web Services certification validating foundational mastery of AI, machine learning, and generative AI concepts, foundation models, prompt engineering, and responsible AI governance on AWS.',
+      whatILearned:
+        'Strengthened cloud-native AI architecture design across Amazon Bedrock, Amazon SageMaker, retrieval-augmented generation (RAG), model evaluation, and cost-aware inference security in production AWS systems.',
+      stack: ['AWS Bedrock', 'Amazon SageMaker', 'Generative AI', 'Foundation Models', 'Responsible AI', 'AWS Cloud'],
+      highlights: [
+        'Validated end-to-end generative AI, FM customization, and responsible AI practices on AWS.',
+        'Directly complements my production AWS Lambda, DynamoDB Streams, and Groq fleet-monitoring systems.',
+      ],
+    };
+  }
   if (/CS50AI/i.test(base)) {
     return {
       title: 'CS50AI — Intro to Artificial Intelligence with Python',
@@ -494,6 +511,7 @@ export function getCertificateMedia(): CertificateMedia[] {
   if (!fs.existsSync(certificateRoot)) return [];
 
   const aiFirst = [
+    /AWS_Certified_AI_Practitioner/i,
     /Proficient_AI_Engineer/i,
     /Machine_Learning_Specialization/i,
     /AIEngineerAgenticTrack/i,

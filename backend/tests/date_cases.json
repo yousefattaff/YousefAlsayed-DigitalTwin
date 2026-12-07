@@ -1,0 +1,36 @@
+{
+  "answers": [
+    { "message": "when did you graduate", "fact": "June 2024" },
+    { "message": "What year did you graduate?", "fact": "June 2024" },
+    { "message": "When have you graduated?", "fact": "June 2024" },
+    { "message": "When did you get your bachelor's degree?", "fact": "June 2024" },
+    { "message": "How long ago did u graduate?", "fact": "June 2024" },
+    { "message": "Where and when did you finish studying?", "fact": "June 2024" },
+    { "message": "Your graduation date, please?", "fact": "June 2024" },
+    { "message": "Could you remind me which month you finished university?", "fact": "June 2024" },
+    { "message": "When did you start and finish your degree?", "fact": "September 2019" },
+    { "message": "What exact day did you graduate?", "fact": "June 2024", "precision_missing": true },
+    { "message": "اتخرجت إمتى؟", "fact": "يونيو 2024" },
+    { "message": "ممكن تقولي تخرجت سنة كام؟", "fact": "يونيو 2024" },
+    { "message": "في أي شهر تخرجت؟", "fact": "يونيو 2024" },
+    { "message": "When were you born?", "fact": "August 17, 2000" },
+    { "message": "تاريخ ميلادك", "fact": "17 أغسطس 2000" },
+    { "message": "What month did you join Arche Robotics?", "fact": "July 2026" },
+    { "message": "When did you start working at iSchool?", "fact": "May 2026" },
+    { "message": "بدأت في iSchool إمتى؟", "fact": "مايو 2026" },
+    { "message": "When did you work at Outlier?", "fact": "November 2024" },
+    { "message": "When did you complete your military service?", "fact": "March 2026" },
+    { "message": "خلصت الجيش امتى؟", "fact": "مارس 2026" },
+    { "message": "When did you complete your IMT embedded systems diploma?", "fact": "March 2023" },
+    { "message": "When did you finish Siemens PLC training?", "fact": "September 2023" }
+  ],
+  "inference": [
+    "When did you graduate from Harvard?",
+    "When did you finish your PhD?",
+    "When did you graduate and write me a poem?",
+    "When did you join Arche Robotics and what do you work on there?",
+    "When did the R2-Waiter project start?",
+    "When will you leave Arche Robotics?",
+    "What year was the university founded?"
+  ]
+}

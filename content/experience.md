@@ -21,6 +21,8 @@ Since May 2026, Yousef has worked as an English-speaking programming instructor 
 
 He develops and delivers project-based curricula in Python, AI, JavaScript, and UI/UX design, using interactive lessons to explain programming concepts and develop problem-solving skills.
 
+Yousef holds 17 iSchool instructor module certificates — internal training modules that qualify him to teach across grade bands and subject areas. The covered topics include Python instruction, UI/UX fundamentals, mobile and web development, data science, and game engines. This module training is what lets him teach the same core concepts at the right level whether a student is in Grade 1 or Grade 12.
+
 # Egyptian Armed Forces Engineering Authority — IT Help Desk
 
 From January 2025 to March 2026, Yousef completed compulsory national military service with the Egyptian Armed Forces Engineering Authority in Giza, Egypt. He provided on-site IT infrastructure, hardware, and technical troubleshooting support. His military service is complete.
@@ -45,4 +47,58 @@ In September 2021, Yousef completed practical car assembly and maintenance train
 
 # Education — Mechatronics, Robotics, and Automation Engineering
 
-Yousef studied for a bachelor's degree in Mechatronics, Robotics, and Automation Engineering at Misr University for Science and Technology (MUST) from September 2019 to June 2024. His background includes embedded C for microcontrollers and autonomous robots with ROS.
+Yousef studied for a bachelor's degree in Mechatronics, Robotics, and Automation Engineering at Misr University for Science and Technology (MUST) from September 2019 to June 2024. His background includes embedded C for microcontrollers and autonomous robots with ROS. In March 2023, he completed an IMT embedded systems diploma, and he put it to work building ATmega32 microcontroller drivers in Embedded C.
+
+# Arche Robotics tools (en)
+
+At Arche Robotics, I use Python, AWS Lambda, AWS SAM, and DynamoDB Streams for real-time robot fleet monitoring. Groq handles LLM inference, controlled by a six-stage skip ladder to manage costs. I use FastMCP with Model Context Protocol (MCP) over stdio for local-to-cloud testing, and a DynamoLogReader with GSI1 for direct telemetry access. Battery and telemetry watchdogs support recovery.
+
+# Arche Robotics tools (ar)
+
+في Arche Robotics، بستخدم Python وAWS Lambda وAWS SAM وDynamoDB Streams لمراقبة أسطول الروبوتات لحظيًا. Groq بيشغّل استدلال الـLLM، ومعاه نظام تخطي من ست مراحل للتحكم في التكلفة. وبستخدم FastMCP مع Model Context Protocol (MCP) عبر stdio للاختبار بين البيئة المحلية والسحابة، وDynamoLogReader مع GSI1 لقراءة بيانات الروبوتات مباشرة. كمان عندي watchdogs لمتابعة البطارية واستعادة بيانات الـtelemetry.
+
+# DynamoDB Streams script (en)
+
+Here is a simplified illustrative Python example of how I consume DynamoDB Stream records in an AWS Lambda handler at Arche Robotics to monitor robot telemetry:
+
+```python
+import json
+import boto3
+
+def lambda_handler(event, context):
+    for record in event.get('Records', []):
+        if record.get('eventName') in ('INSERT', 'MODIFY'):
+            new_image = record.get('dynamodb', {}).get('NewImage', {})
+            robot_id = new_image.get('robot_id', {}).get('S')
+            battery = new_image.get('battery', {}).get('N')
+            if robot_id and battery:
+                process_telemetry(robot_id, float(battery))
+
+def process_telemetry(robot_id, battery):
+    print(f"Telemetry from robot {robot_id}: battery {battery}%")
+```
+
+This illustrative example is not my production source code, but shows the sub-second stream pattern.
+
+# DynamoDB Streams script (ar)
+
+ده مثال توضيحي ومبسط بلغة Python لكيفية معالجة أحداث DynamoDB Streams داخل AWS Lambda لمراقبة أسطول الروبوتات في Arche Robotics:
+
+```python
+import json
+import boto3
+
+def lambda_handler(event, context):
+    for record in event.get('Records', []):
+        if record.get('eventName') in ('INSERT', 'MODIFY'):
+            new_image = record.get('dynamodb', {}).get('NewImage', {})
+            robot_id = new_image.get('robot_id', {}).get('S')
+            battery = new_image.get('battery', {}).get('N')
+            if robot_id and battery:
+                process_telemetry(robot_id, float(battery))
+
+def process_telemetry(robot_id, battery):
+    print(f"Telemetry from robot {robot_id}: battery {battery}%")
+```
+
+هذا الكود هو مثال توضيحي وليس الكود الإنتاجي الفعلي، ويوضح فقط نمط المعالجة اللحظية.

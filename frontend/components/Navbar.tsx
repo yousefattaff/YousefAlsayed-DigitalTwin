@@ -1,17 +1,18 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { Fragment, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useModal } from '@/lib/useModal';
 import { useReducedMotion } from '@/lib/useReducedMotion';
 
 const navItems = [
-  ['Expertise', 'expertise'],
-  ['History', 'history'],
-  ['Projects', 'projects'],
-  ['Digital Twin', 'twin'],
-  ['Achievements', 'achievements'],
-  ['Resume', 'resume'],
+  ['HOME', 'about'],
+  ['EXPERTISE', 'expertise'],
+  ['HISTORY', 'history'],
+  ['PROJECTS', 'projects'],
+  ['ACHIEVEMENTS', 'achievements'],
+  ['RESUME', 'resume'],
+  ['CONTACT', 'contact'],
 ] as const;
 
 function subscribeToScroll(onChange: () => void) {
@@ -19,7 +20,7 @@ function subscribeToScroll(onChange: () => void) {
   return () => window.removeEventListener('scroll', onChange);
 }
 
-const getScrolled = () => window.scrollY > 40;
+const getScrolled = () => window.scrollY > 24;
 const getServerScrolled = () => false;
 
 export default function Navbar() {
@@ -49,18 +50,17 @@ export default function Navbar() {
     <>
       <header className={`navigation-bar-container${scrolled ? ' scrolled' : ''}`}>
         <div className="navigation-bar" id="navigation">
-          {/* Mobile hamburger menu toggle */}
-          <div className="flex items-center gap-3">
+          <div className="nav-brand-group">
             <button
               type="button"
-              className="nav-menu-toggle p-2 text-inherit"
+              className="nav-menu-toggle"
               onClick={() => setMobileOpen((open) => !open)}
               aria-label={mobileOpen ? 'Close mobile menu' : 'Open mobile menu'}
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
               aria-haspopup="dialog"
             >
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <line x1="3" y1="12" x2="21" y2="12" />
                 <line x1="3" y1="6" x2="21" y2="6" />
                 <line x1="3" y1="18" x2="21" y2="18" />
@@ -72,47 +72,49 @@ export default function Navbar() {
               onClick={() => scrollToSection('about')}
               aria-label="Scroll to top"
             >
-              <span className="nav-brand-monogram" aria-hidden="true">
-                <Image
-                  src="/data/profile/yousef-avatar.svg?v=logo-v3"
-                  alt=""
-                  width={38}
-                  height={38}
-                  className="nav-brand-avatar"
-                />
-              </span>
-              <span className="nav-brand-wordmark">Yousef.</span>
+              <span className="nav-brand-wordmark">YOUSEF ALSAYED</span>
             </button>
-          </div>
 
-          {/* Desktop links */}
-          <nav className="nav-desktop-links items-center gap-1">
-            {navItems.map(([label, id]) => (
-              <button
-                key={id}
-                type="button"
-                className="nav-link-btn"
-                onClick={() => scrollToSection(id)}
-              >
-                {label}
-              </button>
-            ))}
-            <a href="mailto:yousefabuelkhear@gmail.com" className="nav-cta-pill">
-              Hire me →
-            </a>
-          </nav>
+            <nav className="nav-desktop-links" aria-label="Primary navigation">
+              {navItems.map(([label, id], index) => (
+                <Fragment key={id}>
+                  {index > 0 && (
+                    <span className="nav-sep" aria-hidden="true">&gt;</span>
+                  )}
+                  <button
+                    type="button"
+                    className="nav-link-btn"
+                    onClick={() => scrollToSection(id)}
+                  >
+                    {label}
+                  </button>
+                </Fragment>
+              ))}
+              <span className="nav-sep" aria-hidden="true">&gt;</span>
+              <a href="mailto:yousefabuelkhear@gmail.com" className="nav-hire-inline">
+                HIRE ME
+              </a>
+            </nav>
+          </div>
         </div>
       </header>
 
-      {/* Mobile Drawer Overlay */}
       {mobileOpen && (
         <>
           <div
-            className="fixed inset-0 bg-black/50 z-[1999]"
+            className="fixed inset-0 bg-black/75 z-[1999]"
             role="presentation"
             onClick={() => setMobileOpen(false)}
           />
-          <div ref={menuRef} id="mobile-navigation" className="navigation-bar-responsive" role="dialog" aria-modal="true" aria-labelledby="mobile-menu-title" tabIndex={-1}>
+          <div
+            ref={menuRef}
+            id="mobile-navigation"
+            className="navigation-bar-responsive"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="mobile-menu-title"
+            tabIndex={-1}
+          >
             <div className="mobile-menu-top">
               <Image
                 src="/data/profile/yousef-avatar.svg?v=logo-v3"
@@ -121,8 +123,10 @@ export default function Navbar() {
                 height={32}
                 className="nav-brand-avatar"
               />
-              <span id="mobile-menu-title">Yousef.</span>
-              <button type="button" className="mobile-menu-close" onClick={() => setMobileOpen(false)}>Close</button>
+              <span id="mobile-menu-title">YOUSEF ALSAYED</span>
+              <button type="button" className="mobile-menu-close" onClick={() => setMobileOpen(false)}>
+                CLOSE
+              </button>
             </div>
             <div className="mobile-nav-list">
               {navItems.map(([label, id]) => (
@@ -138,6 +142,13 @@ export default function Navbar() {
                   {label}
                 </button>
               ))}
+              <a
+                href="mailto:yousefabuelkhear@gmail.com"
+                className="mobile-nav-btn mobile-nav-twin"
+                onClick={() => setMobileOpen(false)}
+              >
+                HIRE ME →
+              </a>
             </div>
           </div>
         </>

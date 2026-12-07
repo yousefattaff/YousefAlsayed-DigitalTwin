@@ -11,8 +11,8 @@ export const metadata = {
 const swatches = [
   { ratio: '60% CANVAS', name: 'Warm Alabaster', hex: '#EDEAE2', token: '--bg-canvas', bg: '#EDEAE2', fg: '#1A1D24', usage: 'Page background. Low-glare alternative to pure white.' },
   { ratio: '60% SURFACE', name: 'Soft Paper', hex: '#F7F6F2', token: '--bg-card', bg: '#F7F6F2', fg: '#1A1D24', usage: 'Cards, chat window, and fact cards.' },
-  { ratio: '30% SECONDARY', name: 'Muted Royal Blue', hex: '#3B5BDB', token: '--accent-emerald', bg: '#3B5BDB', fg: '#F7F6F2', usage: 'Secondary CTA, portrait card, highlights, and hover shadows.' },
-  { ratio: '10% INK', name: 'Soft Charcoal', hex: '#1A1D24', token: '--ink-dark', bg: '#1A1D24', fg: '#F7F6F2', usage: 'Text, 2.5px borders, navbar, and the primary CTA.' },
+  { ratio: '30% SECONDARY', name: 'Muted Royal Blue', hex: '#3B5BDB', token: '--accent-emerald', bg: '#3B5BDB', fg: '#F7F6F2', usage: 'Outer frame, hero centerpiece, marquee, and highlights.' },
+  { ratio: '10% INK', name: 'Soft Charcoal', hex: '#1A1D24', token: '--ink-dark', bg: '#1A1D24', fg: '#F7F6F2', usage: 'Text, borders, navbar, and hard offset shadows.' },
 ];
 
 const chips = ['Python', 'FastAPI', 'LangGraph', 'MCP', 'AWS Lambda', 'Docker'];

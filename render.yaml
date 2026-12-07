@@ -6,13 +6,29 @@ services:
     dockerContext: .
     healthCheckPath: /health
     envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: GEMINI_EMBEDDING_MODEL
+        value: gemini-embedding-001
       - key: GROQ_API_KEY
         sync: false
+      - key: GROQ_MODEL
+        value: qwen/qwen3-32b
+      - key: GROQ_MODEL_FALLBACK
+        value: openai/gpt-oss-120b
+      - key: GROQ_GUARD_MODEL
+        value: meta-llama/llama-prompt-guard-2-86m
       - key: CORS_ORIGINS
         sync: false
       - key: CONTENT_DIR
         value: /content
       - key: CHROMA_DIR
         value: /tmp/chroma
+      - key: MEMORY_DIR
+        value: /tmp/memory
+      - key: RAG_TOP_K
+        value: "6"
       - key: USE_S3
         value: "false"
