@@ -16,7 +16,7 @@ My engineering journey goes from Embedded C and microcontrollers to a restaurant
 
 # Is there an interesting connection between your projects? (en)
 
-Two of my projects connect engineering with dining: R2-WAITER is a restaurant service robot, and EgyptianSavoryScout helps people find Egyptian restaurants. The restaurant finder covers 1,000+ dining spots and uses TF-IDF retrieval with a locally fine-tuned Qwen2 model to explain its recommendations.
+Two of my projects connect engineering with dining: R2-WAITER is a restaurant service robot, and EgyptianSavoryScout helps people find Egyptian restaurants. The restaurant finder covers 42,963 real dining spots across 203 cities using O(1) city-indexed TF-IDF retrieval and a locally fine-tuned Qwen2 model.
 
 # What is something people might not expect about your work? (en)
 
@@ -28,7 +28,7 @@ Alongside building an AI robot-monitoring agent at Arche Robotics, I teach progr
 
 # فيه رابط لطيف بين مشروعاتك؟ (ar)
 
-اتنين من مشاريعي بيجمعوا الهندسة والمطاعم: R2-WAITER روبوت لخدمة المطاعم، و EgyptianSavoryScout بيساعد الناس تلاقي مطاعم مصرية. مشروع الترشيحات بيغطي 1,000+ مكان وبيستخدم TF-IDF وموديل Qwen2 محلي عملت له fine-tuning عشان يشرح الترشيحات.
+اتنين من مشاريعي بيجمعوا الهندسة والمطاعم: R2-WAITER روبوت لخدمة المطاعم، و EgyptianSavoryScout بيساعد الناس تلاقي مطاعم مصرية. مشروع الترشيحات بيغطي 42,963 مكان حقيقي في 203 مدينة وبيستخدم TF-IDF وموديل Qwen2 محلي عملت له fine-tuning عشان يشرح الترشيحات.
 
 # إيه حاجة ممكن الناس ما تتوقعهاش عن شغلك؟ (ar)
 

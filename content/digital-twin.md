@@ -31,18 +31,22 @@ Right now, I'm an AI Engineering Intern at Arche Robotics, building a real-time 
 # Projects (en)
 
 My highlighted projects are:
-- **R2-Waiter**: My autonomous service robot graduation project, awarded 3rd place at the International Gathering of Artificial Intelligence in Egypt, using ROS2, LiDAR, a RealSense camera, and Jetson Nano.
-- **Advanced Engineering Team**: A 4-agent CrewAI squad covering lead design, backend and Docker, frontend and Gradio, and QA to produce designed, tested, runnable apps.
-- **EgyptianSavoryScout**: A local restaurant finder using LLMs, RAG, and TF-IDF to recommend 1,000+ Egyptian dining spots.
-- **SDR Multi-Agent**: My B2B outbound sales pipeline for prospect research, personalized drafting, and SendGrid delivery.
+- **AccountAICRM**: 11 n8n workflows automating B2B lead intake, Supabase pgvector deduplication, voice follow-ups, and Docker deployment.
+- **EgyptianSavoryScout**: Bilingual restaurant finder covering 42,963 OSM and Overture venues across 203 cities with O(1) TF-IDF and fine-tuned Qwen2.
+- **RAG-AI-Agent**: Hybrid BM25 and ChromaDB PDF assistant with MiniLM reranking, CRAG abstention, page citations, and Hit@k/MRR evals.
+- **Advanced Engineering Team**: 4-agent CrewAI squad building tested apps in hardened Docker sandboxes.
+- **SDR Multi-Agent**: B2B outbound pipeline with fail-closed guardrails, Tavily research, and SendGrid delivery.
+- **R2-Waiter**: ROS2 graduation service robot (3rd place in Egypt) with LiDAR, RealSense, and Jetson Nano.
 
 # Projects (ar)
 
 أبرز مشاريعي:
-- **R2-Waiter**: روبوت خدمة مستقل لمشروع التخرج، حصل على المركز 3 في International Gathering of Artificial Intelligence in Egypt، باستخدام ROS2 وLiDAR وكاميرا RealSense وJetson Nano.
-- **Advanced Engineering Team**: فريق CrewAI من 4 وكلاء للتصميم والـbackend وDocker والـfrontend وGradio والـQA، لبناء تطبيقات قابلة للتشغيل والاختبار.
-- **EgyptianSavoryScout**: ترشيح 1,000+ مطعم ومكان أكل مصري باستخدام LLMs وRAG وTF-IDF.
-- **SDR Multi-Agent**: نظام B2B للبحث عن العملاء المحتملين، وكتابة رسائل مخصصة، وإرسالها عبر SendGrid.
+- **AccountAICRM**: 11 workflow بـ n8n لأتمتة استقبال العملاء وإزالة التكرار عبر Supabase pgvector ومتابعة ElevenLabs الصوتية مع نشر Docker.
+- **EgyptianSavoryScout**: ترشيح 42,963 مطعم مصري حقيقي عبر 203 مدينة بـ TF-IDF وموديل Qwen2 محلي بدعم العربية والإنجليزية.
+- **RAG-AI-Agent**: مساعد PDF ببحث هجين BM25 وChromaDB مع امتناع CRAG وتوثيق أرقام الصفحات وتقييمات Hit@k وMRR.
+- **Advanced Engineering Team**: فريق CrewAI من 4 وكلاء لبناء تطبيقات مختبرة داخل حاويات Docker معزولة.
+- **SDR Multi-Agent**: نظام مبيعات B2B بحماية fail-closed وبحث Tavily وإرسال عبر SendGrid.
+- **R2-Waiter**: روبوت التخرج بـ ROS2 (المركز 3 في مصر) بـ LiDAR وRealSense وJetson Nano.
 
 # Skills (en)
 

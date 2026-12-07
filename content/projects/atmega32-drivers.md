@@ -2,7 +2,7 @@
 title: ATmega32 Drivers and Applications
 slug: atmega32-drivers
 type: project
-order: 6
+order: 8
 category: BARE-METAL EMBEDDED FIRMWARE
 role: Embedded Systems Engineer
 highlight: DIO · LCD · keypad · motors

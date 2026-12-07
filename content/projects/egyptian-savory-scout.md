@@ -2,11 +2,11 @@
 title: EgyptianSavoryScout
 slug: egyptian-savory-scout
 type: project
-order: 3
+order: 2
 category: RESTAURANT FINDER
 role: AI / Full-Stack Engineer
-highlight: 1,000 places · TF-IDF · fine-tuned Qwen2
-summary: Describe a craving and a city. It ranks Egyptian restaurants, then a locally fine-tuned Qwen2 model explains the pick.
+highlight: 42,963 OSM venues · 203 cities · 21.67 ms bilingual
+summary: Describe a craving and an Egyptian city in English, Arabic, or Franco-Arab. An O(1) city-indexed TF-IDF ranker searches 42,963 real venues across 203 cities, paired with grounded QLoRA fine-tuning.
 status: active
 featured: true
 technologies:
@@ -18,35 +18,36 @@ technologies:
   - Unsloth
   - Qwen2
   - Ollama
+  - OpenStreetMap
 links:
   repository: https://github.com/yousefattaff/EgyptianSavoryScout
 media:
   image: /projects/egyptian-savory-scout-ui.png
-what_it_does: About 1,000 restaurants. A named city filters them first. Ranking is TF-IDF, then a locally fine-tuned Qwen2 model writes the recommendation.
+what_it_does: Searches 42,963 real Egyptian venues across 203 normalized cities using OpenStreetMap and Overture Maps data, bilingual query expansion, and honest rating-free ranking.
 architecture:
-  - "Drop places outside the named city."
-  - "Rank the rest with TF-IDF. Similarity counts more than the rating."
-  - "A locally fine-tuned Qwen2 (1.5B) model explains the top five."
+  - "Normalize 644 raw OpenStreetMap and Overture city strings into 203 clean cities across 42,963 venues."
+  - "Pre-index cities for O(1) candidate slicing, then score with 20k-vocab bigram TF-IDF and bounded cuisine intent."
+  - "Generate grounded ChatML SFT data for Qwen2 1.5B via Unsloth QLoRA and serve local explanations via Ollama or deterministic ranker fallback."
 key_features:
-  - "FastAPI serves the ranker. The page is React."
-  - "The explainer model is Qwen2-1.5B fine-tuned with Unsloth and quantized to GGUF, running fully local in Ollama."
-  - "No vector database and no sentence-transformer reranker."
+  - "100% City P@5 and 100% Cuisine Hit@5 in 21.67 ms on the 30-query nationwide bilingual benchmark."
+  - "24 of 24 Pytest tests pass; gzipped 3.05 MB venue dataset runs without a vector database or fabricated ratings."
+  - "Handles English, Arabic, and Franco-Arab queries with 2,400 train and 300 validation grounded SFT examples."
 ---
 
-My EgyptianSavoryScout is a localized restaurant finder covering 1,000+ Egyptian dining spots. Its LLM/RAG workflow filters by city, retrieves recommendations with TF-IDF ranking, and uses a locally fine-tuned language model to explain the results. The explainer is a Qwen2 1.5B model fine-tuned with Unsloth, exported to GGUF and served fully local through Ollama. It uses FastAPI and React, without a vector database or sentence-transformer reranker.
+EgyptianSavoryScout is a localized Egyptian restaurant finder powered by 42,963 real venues (35,234 unique names) across 203 normalized cities from OpenStreetMap and Overture Maps. It combines an O(1) city-indexed TF-IDF and cuisine-intent ranker with bilingual Arabic, English, and Franco-Arab query expansion, plus a Qwen2 1.5B model fine-tuned with Unsloth QLoRA and served locally via Ollama with a deterministic ranker fallback when local weights are absent.
 
 # How does the restaurant recommendation flow work? (en)
 
-The user describes a craving and a city. EgyptianSavoryScout first filters out places outside the named city, then ranks the remaining restaurants with TF-IDF. Similarity has more weight than rating. A locally fine-tuned Qwen2 model explains the top five choices.
+The user describes a craving and a city in English, Arabic, or Franco-Arab. EgyptianSavoryScout performs O(1) candidate slicing across 203 normalized cities built from 42,963 OpenStreetMap and Overture Maps venues, then ranks candidates using bigram TF-IDF and bounded cuisine-intent scoring without fabricating ratings. It achieves 100% City P@5 and 100% Cuisine Hit@5 in 21.67 ms across 30 nationwide bilingual queries.
 
 # What did I use for the local model and interface? (en)
 
-The explainer is Qwen2 1.5B, fine-tuned with Unsloth, exported to GGUF, and served through Ollama. FastAPI serves the ranker, and React provides the interface. Restaurant retrieval uses TF-IDF without a vector database or a sentence-transformer reranker.
+The explainer pipeline uses Qwen2 1.5B fine-tuned with Unsloth QLoRA on 2,400 train and 300 validation rating-free ChatML examples, exported to GGUF for Ollama alongside an honest ranker fallback. FastAPI serves the API with threadpool execution and React powers the interface, without requiring a vector database, verified by 24 Pytest tests.
 
 # ترشيح المطاعم بيشتغل إزاي؟ (ar)
 
-المستخدم بيوصف الأكل اللي عايزه والمدينة. EgyptianSavoryScout بيستبعد الأماكن خارج المدينة المطلوبة، وبعدها بيرتّب المطاعم بـ TF-IDF. التشابه ليه وزن أكبر من التقييم، وموديل Qwen2 محلي عملت له fine-tuning بيشرح أفضل خمس اختيارات.
+المستخدم بيوصف الأكل والمدينة بالعربي أو الإنجليزي أو الفرانكو. EgyptianSavoryScout بيقسم 42,963 مكان حقيقي من OpenStreetMap و Overture Maps على 203 مدينة ببحث فوري، وبعدها بيرتّب الترشيحات بـ TF-IDF ونوايا الأكل من غير تقييمات وهمية، وبيحقق دقة 100% في المدينة ونوع الأكل في 21.67 مللي ثانية.
 
 # استخدمت إيه للموديل المحلي والواجهة؟ (ar)
 
-الموديل هو Qwen2 بحجم 1.5B، عملت له fine-tuning باستخدام Unsloth، واتصدّر لـ GGUF وبيشتغل من خلال Ollama. FastAPI بيقدّم الـ ranker، والواجهة React. الاسترجاع بيعتمد على TF-IDF من غير vector database أو sentence-transformer reranker.
+الشرح المحلي مبني على Qwen2 بحجم 1.5B متدرّب بـ Unsloth QLoRA على 2,400 مثال تدريب و 300 للتحقق ومصدّر لـ GGUF على Ollama مع وضع fallback حتمي للـ ranker. الخلفية FastAPI والواجهة React من غير vector database ومغطى بـ 24 اختبار Pytest.

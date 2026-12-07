@@ -2,7 +2,7 @@
 title: DealBreaker
 slug: deal-breaker
 type: project
-order: 4
+order: 7
 category: E-COMMERCE INTELLIGENCE
 role: AI / Full-Stack Engineer
 highlight: Price tracking · scrapers · RAG · Groq ensemble

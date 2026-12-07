@@ -27,41 +27,41 @@
       "role": "Artificial Intelligence Intern",
       "period": "July 2026 - Present",
       "location": "Istanbul, Türkiye",
-      "description": "Developing a real-time AI fleet-monitoring agent with Python, AWS Lambda, AWS SAM, DynamoDB Streams, Groq, and FastMCP. Approximately 0.3-second capture, a six-stage inference skip ladder, fixes for nine production issues, 265 Pytest unit tests, and 13 live-stream smoke tests."
+      "description": "Real-time AI fleet-monitoring agent using Python, AWS Lambda, SAM, DynamoDB Streams, Groq, and FastMCP (~0.3s capture, 6-stage skip ladder, 9 production fixes, 265 unit and 13 smoke tests)."
     },
     {
       "company": "iSchool",
       "role": "English-Speaking Programming Instructor",
       "period": "May 2026 - Present",
       "location": "Cairo, Egypt",
-      "description": "Teaching over 30 students across Grades 1–12 in Python, AI, JavaScript, and UI/UX through project-based curricula."
+      "description": "Teaching 30+ students across Grades 1-12 in Python, AI, JavaScript, and UI/UX curricula."
     },
     {
       "company": "Egyptian Armed Forces Engineering Authority",
       "role": "IT Help Desk (Military Service)",
       "period": "January 2025 - March 2026",
       "location": "Giza, Egypt",
-      "description": "Completed national military service while providing on-site IT infrastructure, hardware, and technical troubleshooting support."
+      "description": "Completed military service providing on-site IT infrastructure, hardware, and troubleshooting support."
     },
     {
       "company": "Outlier",
       "role": "AI Software Engineer",
       "period": "November 2024 - January 2025",
-      "description": "Evaluated over 50 LLM responses daily across more than six domains, developed more than 20 prompt variations, and reviewed over 50 analyst submissions for RLHF annotation quality."
+      "description": "Evaluated 50+ LLM responses daily across 6+ domains, created 20+ prompt variations, and reviewed 50+ submissions for RLHF quality."
     },
     {
       "company": "Siemens",
       "role": "PLC Industrial Automation Training",
       "period": "September 2023",
       "location": "Cairo, Egypt",
-      "description": "TIA Portal, S7-1200 and S7-1500 PLCs, ladder logic, industrial control, debugging, and system integration."
+      "description": "S7-1200/1500 PLCs via TIA Portal, ladder logic, industrial control, and integration."
     },
     {
       "company": "DMG MORI",
       "role": "CNC Programming and Operation Training",
       "period": "September 2022",
       "location": "Cairo, Egypt",
-      "description": "CNC turning and milling, G-code, machine setup and operation, precision machining, and manufacturing workflows."
+      "description": "CNC turning/milling, G-code, machine setup, and precision manufacturing."
     },
     {
       "company": "AOI Training Academy",
@@ -96,6 +96,7 @@
     "AI solution development and AI-assisted coding",
     "Python",
     "OpenAI Agents SDK, CrewAI, LangGraph, and n8n",
+    "Supabase pgvector and PostgreSQL",
     "MCP and FastMCP",
     "LangChain, ChromaDB, and RAG",
     "PyTorch, Qwen, QLoRA, and Unsloth fine-tuning experiments",
@@ -142,11 +143,12 @@
     ]
   },
   "other_projects": {
-    "Advanced Engineering Team": "Four CrewAI agents for design, Python, a Gradio interface, and Docker-based testing.",
-    "SDR Multi-Agent": "Company research with Tavily, three email styles, and SendGrid delivery.",
-    "EgyptianSavoryScout": "1,000+ Egyptian dining spots; TF-IDF ranking and locally fine-tuned Qwen2 1.5B via Ollama.",
-    "RAG-AI-Agent": "PDF assistant with Chroma collections, file/page citations, and top four of 24 candidate chunks.",
-    "DealBreaker": "Egyptian electronics prices, Playwright scraping, Random Forest prediction, and ChromaDB RAG.",
+    "AccountAICRM": "11 n8n workflows with Supabase pgvector dedup, voice follow-ups, and Docker deploy.",
+    "Advanced Engineering Team": "4 CrewAI agents for design, Python, Gradio UI, and network-none Docker testing.",
+    "SDR Multi-Agent": "Fail-closed B2B research via Tavily, 3 EmailDraft styles, HTML preview, and SendGrid.",
+    "EgyptianSavoryScout": "42,963 OSM/Overture venues across 203 cities; O(1) TF-IDF and Qwen2 1.5B QLoRA.",
+    "RAG-AI-Agent": "PDF Q&A with isolated Chroma collections, BM25+MiniLM, CRAG abstention, and Hit@k/MRR.",
+    "DealBreaker": "Egypt electronics tracker with Playwright scraping, Random Forest, and ChromaDB RAG.",
     "ATmega32 Drivers": "Embedded C device-driver exercises with DIO pin access."
   },
   "date_of_birth": "2000-08-17",
